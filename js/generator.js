@@ -115,26 +115,19 @@ class CodeGenerator {
             return `<span class="comment">${match}</span>`;
         });
 
-        // Подсветка строк
-        highlighted = highlighted.replace(/"([^"]*)"/g, (match) => {
+        // Подсветка строк (с учетом экранированных кавычек)
+        highlighted = highlighted.replace(/"(?:[^"\\]|\\.)*"/g, (match) => {
             return `<span class="string">${match}</span>`;
         });
 
-        // Подсветка ключевых слов
+        // Подсветка ключевых слов (избегаем повторного выделения)
         this.keywords.forEach(keyword => {
-            const regex = new RegExp(`\\b(${keyword})\\b`, 'g');
-            highlighted = highlighted.replace(regex, (match) => {
-                // Проверяем, не находится ли уже внутри тега
-                if (match.includes('<span')) return match;
-                return `<span class="keyword">${match}</span>`;
-            });
+            const regex = new RegExp(`\\b(${keyword})\\b(?![^<]*>|[^<>]*<\\/span>)`, 'g');
+            highlighted = highlighted.replace(regex, `<span class="keyword">$1</span>`);
         });
 
-        // Подсветка чисел
-        highlighted = highlighted.replace(/\b(\d+)\b/g, (match) => {
-            if (match.includes('<span')) return match;
-            return `<span class="number">${match}</span>`;
-        });
+        // Подсветка чисел (только не внутри тегов)
+        highlighted = highlighted.replace(/\b(\d+)\b(?![^<]*>|[^<>]*<\/span>)/g, `<span class="number">$1</span>`);
 
         return highlighted;
     }

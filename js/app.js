@@ -171,8 +171,10 @@ class App {
         // Обновляем активный элемент в списке
         document.querySelectorAll('.template-item').forEach(el => {
             el.classList.remove('active');
+            if (el.textContent === template.name) {
+                el.classList.add('active');
+            }
         });
-        event.target.classList.add('active');
 
         // Отображаем информацию о шаблоне
         document.getElementById('templateTitle').textContent = template.name;
@@ -354,7 +356,19 @@ class App {
         const code = generator.generate(this.currentTemplate.template, params);
 
         try {
-            await navigator.clipboard.writeText(code);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(code);
+            } else {
+                // Fallback для старых браузеров
+                const textarea = document.createElement('textarea');
+                textarea.value = code;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
             
             // Визуальная обратная связь
             const copyBtn = document.getElementById('copyBtn');
@@ -416,7 +430,7 @@ class App {
 
         // Ограничиваем до 10 элементов
         if (this.history.length > 10) {
-            this.history = this.history.slice(0, 10);
+            this.history.splice(10);
         }
 
         this.saveHistory();
