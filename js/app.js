@@ -23,7 +23,7 @@ function renderCategories() {
             <span class="category-name">${category.name}</span>
             <span class="category-count">${category.templates.length}</span>
         `;
-        categoryDiv.onclick = () => selectCategory(key);
+        categoryDiv.onclick = (e) => selectCategory(key, e);
         categoriesContainer.appendChild(categoryDiv);
     }
 
@@ -34,13 +34,24 @@ function renderCategories() {
 }
 
 // Выбор категории
-function selectCategory(categoryKey) {
+function selectCategory(categoryKey, clickEvent) {
     currentCategory = categoryKey;
     
     // Обновляем активную категорию в UI
     const categoryItems = document.querySelectorAll('.category-item');
     categoryItems.forEach(item => item.classList.remove('active'));
-    event.currentTarget?.classList.add('active');
+    
+    // Если функция вызвана из клика, подсветим элемент
+    if (clickEvent && clickEvent.currentTarget) {
+        clickEvent.currentTarget.classList.add('active');
+    } else {
+        // Если вызвано программно, найдём элемент по индексу
+        const categories = Object.keys(templates);
+        const index = categories.indexOf(categoryKey);
+        if (index !== -1 && categoryItems[index]) {
+            categoryItems[index].classList.add('active');
+        }
+    }
 
     renderTemplates(categoryKey);
 }
