@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор типовых конструкций кода 1С</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <h1>⚙️ Генератор кода 1С</h1>
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Поиск шаблонов...">
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <div class="main-content">
+            <!-- Левая панель: категории и шаблоны -->
+            <aside class="sidebar">
+                <div class="tabs">
+                    <button class="tab active" data-tab="all">Все</button>
+                    <button class="tab" data-tab="favorites">⭐ Избранное</button>
+                    <button class="tab" data-tab="history">📜 История</button>
+                </div>
+                <div id="templatesList" class="templates-list"></div>
+            </aside>
+
+            <!-- Центральная часть: параметры -->
+            <main class="center-panel">
+                <div class="template-header">
+                    <h2 id="templateTitle">Выберите шаблон</h2>
+                    <button id="favoriteBtn" class="favorite-btn" title="Добавить в избранное">☆</button>
+                </div>
+                <p id="templateDescription" class="template-description"></p>
+                <div id="parametersForm" class="parameters-form">
+                    <p class="placeholder-text">Выберите шаблон из списка слева</p>
+                </div>
+            </main>
+
+            <!-- Правая панель: предпросмотр кода -->
+            <section class="preview-panel">
+                <div class="preview-header">
+                    <h3>Предпросмотр кода</h3>
+                    <button id="copyBtn" class="copy-btn">📋 Копировать</button>
+                </div>
+                <pre id="codePreview" class="code-preview"><code>// Код появится здесь после выбора шаблона</code></pre>
+            </section>
+        </div>
+    </div>
+
+    <script src="js/templates.js"></script>
+    <script src="js/generator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
